@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET 2026 — AI MCQ Practice</title>
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEET 2026">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23050608'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%235b9bf8' stroke-width='30'/%3E%3Cpath d='M256 150 L256 362 M150 256 L362 256' stroke='%2326d9a5' stroke-width='30' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23050608'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%235b9bf8' stroke-width='30'/%3E%3Cpath d='M256 150 L256 362 M150 256 L362 256' stroke='%2326d9a5' stroke-width='30' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050608;--s0:#0a0b0f;--s1:#0f1117;--s2:#161820;--s3:#1d1f2a;
+  --b1:#1e2130;--b2:#252840;--b3:#2e3355;
+  --tx:#eaecf4;--tx2:#b8bdd0;--mt:#687091;--dim:#3d4260;
+  --ph:#5b9bf8;--ph2:#3b7df0;--phg:rgba(91,155,248,.12);
+  --ch:#26d9a5;--ch2:#1ab88a;--chg:rgba(38,217,165,.12);
+  --bi:#f06aad;--bi2:#d4508e;--big:rgba(240,106,173,.12);
+  --ok:#22c55e;--er:#f04444;--warn:#f59e0b;--gld:#fbbf24;
+  --r:16px;--rs:10px;--rx:22px
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.032'/%3E%3C/svg%3E");opacity:.6}
+#app{position:relative;z-index:1}
+.page{display:none;animation:fu .4s cubic-bezier(.16,1,.3,1) both}
+.page.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.narrow{max-width:660px;margin:0 auto;padding:0 20px}
+
+/* HERO */
+.hero{padding:64px 0 36px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:var(--s1);
+  border:1px solid var(--b3);border-radius:99px;padding:7px 18px;
+  font-size:11px;color:var(--mt);letter-spacing:.07em;text-transform:uppercase;margin-bottom:26px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(44px,9vw,80px);font-weight:800;
+  line-height:.95;letter-spacing:-.04em;margin-bottom:10px}
+.hero-title span{background:linear-gradient(135deg,#c9d5ff 0%,#8fa5ff 35%,#6c85f5 65%,#9b67e8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:var(--mt);margin-bottom:6px}
+.hero-stats{font-size:12.5px;color:var(--dim);margin-top:6px}
+.hero-stats b{color:var(--gld)}
+.hero-note{display:inline-block;margin-top:16px;font-size:12px;color:var(--dim);
+  background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:8px 14px;line-height:1.6}
+.hero-note span{color:var(--warn)}
+
+/* SUBJECT GRID */
+.subj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+@media(max-width:700px){.subj-grid{grid-template-columns:1fr}}
+.subj-card{border-radius:var(--rx);border:1px solid var(--b1);overflow:hidden;cursor:pointer;
+  transition:border-color .2s,transform .2s}
+.subj-card:hover{transform:translateY(-2px)}
+.subj-head{padding:20px 22px 15px;border-bottom:1px solid var(--b1)}
+.subj-icon{font-size:26px;margin-bottom:10px}
+.subj-name{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:4px}
+.subj-info{font-size:12px;color:var(--mt)}
+.subj-prog{padding:12px 22px}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.prog-lbl{font-size:11px;color:var(--mt)}.prog-val{font-size:11px;font-weight:600;color:var(--tx2)}
+.prog-bar{height:4px;background:var(--b1);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.16,1,.3,1)}
+.unit-list{border-top:1px solid var(--b1)}
+.unit-row{display:flex;align-items:center;padding:10px 20px;background:var(--s1);cursor:pointer;
+  transition:background .15s;border-bottom:1px solid var(--b1)}
+.unit-row:last-child{border-bottom:none}
+.unit-row:hover{background:var(--s2)}
+.unit-row:hover .unit-arr{transform:translateX(3px);color:var(--mt)}
+.unit-name{font-size:12.5px;color:var(--tx2);font-weight:500;flex:1}
+.unit-meta{display:flex;align-items:center;gap:9px}
+.unit-count{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace}
+.unit-score{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;border:1px solid;font-family:'DM Mono',monospace}
+.unit-arr{font-size:13px;color:var(--dim);transition:all .15s;margin-left:6px}
+
+/* CONCEPT PICKER */
+.cp-header{padding:32px 0 18px}
+.back-row{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.btn-back{background:var(--s1);border:1px solid var(--b1);color:var(--mt);
+  font-family:inherit;font-size:13px;padding:7px 16px;border-radius:99px;cursor:pointer;transition:.15s}
+.btn-back:hover{color:var(--tx);border-color:var(--b2)}
+.pg-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.pg-sub{font-size:13px;color:var(--mt);margin-top:4px}
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px;margin-top:18px;padding-bottom:60px}
+.cc{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  padding:16px 18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.cc::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;border-radius:var(--r);pointer-events:none}
+.cc:hover{border-color:var(--b2);transform:translateY(-1px)}
+.cc:hover::before{opacity:1}
+.cc.ph::before{background:var(--phg)}.cc.ch::before{background:var(--chg)}.cc.bi::before{background:var(--big)}
+.cc-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);margin-bottom:7px;position:relative;z-index:1}
+.cc-name{font-size:13.5px;font-weight:500;color:var(--tx2);line-height:1.5;position:relative;z-index:1}
+.cc-done{position:absolute;top:13px;right:13px;z-index:1;font-size:12px;font-weight:700;
+  padding:2px 7px;border-radius:99px;border:1px solid}
+.cc-score{font-size:10.5px;margin-top:7px;font-family:'DM Mono',monospace;position:relative;z-index:1}
+
+/* QUIZ */
+.quiz-shell{padding:28px 0 72px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.q-info{text-align:center}
+.q-unit{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.q-num{font-size:13px;color:var(--mt)}
+.q-score{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.q-track{height:3px;background:var(--b1);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.q-fill{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.qcard{background:var(--s1);border:1.5px solid var(--b2);border-radius:var(--rx);padding:26px;margin-bottom:14px}
+.ctag{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px;padding:4px 10px;border-radius:99px;border:1px solid}
+.qtext{font-size:17.5px;font-weight:500;line-height:1.62;color:var(--tx)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--s1);
+  border:1.5px solid var(--b1);border-radius:var(--rs);cursor:pointer;font-family:inherit;
+  font-size:14px;color:var(--tx2);text-align:left;width:100%;transition:all .18s;position:relative;overflow:hidden}
+.opt::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .18s;pointer-events:none}
+.opt:hover:not(.locked){color:var(--tx)}
+.opt.ph:hover:not(.locked){border-color:var(--ph2)}.opt.ph:hover:not(.locked)::before{opacity:1;background:var(--phg)}
+.opt.ch:hover:not(.locked){border-color:var(--ch2)}.opt.ch:hover:not(.locked)::before{opacity:1;background:var(--chg)}
+.opt.bi:hover:not(.locked){border-color:var(--bi2)}.opt.bi:hover:not(.locked)::before{opacity:1;background:var(--big)}
+.opt.correct{background:rgba(34,197,94,.09)!important;border-color:var(--ok)!important;color:#86efac!important}
+.opt.wrong{background:rgba(240,68,68,.09)!important;border-color:var(--er)!important;color:#fca5a5!important}
+.opt.dimmed{opacity:.3;cursor:default}
+.opt.locked{cursor:default}
+.ol{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;min-width:24px;height:24px;
+  border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:var(--b1);color:var(--mt);flex-shrink:0;position:relative;z-index:1;transition:.15s}
+.opt.correct .ol{background:var(--ok);color:#052e16}
+.opt.wrong .ol{background:var(--er);color:#3b0a0a}
+.opt-text{flex:1;position:relative;z-index:1;line-height:1.45}
+.opt-icon{margin-left:auto;font-size:15px;position:relative;z-index:1;flex-shrink:0}
+.expl{border-radius:var(--rs);padding:20px 22px;margin-bottom:18px;border:1px solid;animation:sld .3s cubic-bezier(.16,1,.3,1)}
+@keyframes sld{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.expl-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px}
+.expl-icon{font-size:15px;flex-shrink:0;margin-top:2px}
+.expl-concept{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.expl-body{font-size:13.5px;line-height:1.8;color:var(--tx2)}
+.btn-next{width:100%;padding:15px;border:none;border-radius:var(--rs);font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;color:#050608;letter-spacing:.01em;transition:all .18s}
+.btn-next:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-next:active{transform:scale(.985)}
+
+/* LOADING */
+.load-card{background:var(--s1);border:1.5px solid var(--b2);border-radius:var(--rx);padding:70px 26px;text-align:center}
+.spinner{width:38px;height:38px;border-radius:50%;border:3px solid var(--b2);
+  border-top-color:currentColor;animation:spin .8s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-title{font-size:14px;color:var(--mt);margin-bottom:6px}
+.load-concept{font-size:12px;color:var(--dim);font-family:'DM Mono',monospace;
+  max-width:300px;margin:0 auto;line-height:1.5}
+.load-dots::after{content:'';animation:dots 1.4s infinite}
+@keyframes dots{0%{content:'.'}33%{content:'..'}66%{content:'...'}100%{content:'.'}}
+
+/* ERROR */
+.err-card{background:rgba(240,68,68,.07);border:1px solid rgba(240,68,68,.25);border-radius:var(--rs);
+  padding:20px 22px;margin-bottom:18px}
+.err-title{font-size:13px;font-weight:700;color:#f87171;margin-bottom:6px}
+.err-msg{font-size:13px;color:#fca5a5;line-height:1.6}
+.err-hint{font-size:11.5px;color:var(--dim);margin-top:8px;line-height:1.5}
+
+/* RESULT */
+.result-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 0}
+.result-card{background:var(--s1);border:1px solid var(--b2);border-radius:var(--rx);
+  padding:48px 36px;text-align:center;width:100%;max-width:480px;margin:0 auto}
+.r-emoji{font-size:58px;margin-bottom:18px;display:block}
+.r-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.r-unit{font-size:13px;color:var(--mt);margin-bottom:30px;line-height:1.6;white-space:pre-line}
+.score-ring{width:134px;height:134px;border-radius:50%;border:9px solid;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 26px}
+.s-pct{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1}
+.s-frac{font-size:11.5px;color:var(--mt);margin-top:4px;font-family:'DM Mono',monospace}
+.r-msg{font-size:14px;color:var(--mt);margin-bottom:30px;line-height:1.6}
+.r-btns{display:flex;flex-direction:column;gap:10px}
+.btn-outline{background:transparent;border:1.5px solid;border-radius:var(--rs);padding:13px;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.btn-outline:hover{opacity:.8}
+.btn-ghost{background:var(--s2);border:none;color:var(--mt);border-radius:var(--rs);
+  padding:13px;font-family:inherit;font-size:13.5px;cursor:pointer;transition:.15s}
+.btn-ghost:hover{color:var(--tx)}
+
+/* REVIEW */
+.review-shell{padding:28px 0 72px}
+.rv-nav{display:flex;gap:10px;margin-top:18px}
+.rv-nav .btn-ghost{flex:1}.rv-nav .btn-next{flex:1}
+
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+@media(max-width:580px){
+  .concept-grid{grid-template-columns:1fr}
+  .qtext{font-size:16px}
+  .result-card{padding:34px 18px}
+  .subj-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HOME -->
+<div id="pg-home" class="page on">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-badge"><span class="pulse"></span>AI-Generated · NMC Official Syllabus 2026</div>
+    <h1 class="hero-title"><span>NEET 2026</span></h1>
+    <p class="hero-sub">Complete Concept-by-Concept MCQ Practice</p>
+    <p class="hero-stats"><b>~270 micro-concepts</b> · 5 AI-generated questions per concept · Explanation on every answer</p>
+    <div class="hero-note">
+      <span>⚡</span> Questions are freshly generated by AI each session — never the same twice.<br>
+      Click any concept → get 5 unique NEET-level MCQs with full explanations instantly.
+    </div>
+  </div>
+  <div class="subj-grid" id="subj-grid"></div>
+</div>
+</div>
+
+<!-- CONCEPT PICKER -->
+<div id="pg-concepts" class="page">
+<div class="wrap">
+  <div class="cp-header">
+    <div class="back-row">
+      <button class="btn-back" onclick="goHome()">← All Subjects</button>
+    </div>
+    <div class="pg-title" id="cp-title"></div>
+    <div class="pg-sub" id="cp-sub"></div>
+  </div>
+  <div class="concept-grid" id="concept-grid"></div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="pg-quiz" class="page">
+<div class="narrow">
+  <div class="quiz-shell">
+    <div class="quiz-top">
+      <button class="btn-back" onclick="goToConcepts()">← Back</button>
+      <div class="q-info">
+        <div class="q-unit" id="q-unit"></div>
+        <div class="q-num" id="q-num"></div>
+      </div>
+      <div class="q-score" id="q-score"></div>
+    </div>
+    <div class="q-track"><div class="q-fill" id="q-fill"></div></div>
+    <div id="quiz-area"></div>
+  </div>
+</div>
+</div>
+
+<!-- RESULT -->
+<div id="pg-result" class="page">
+<div class="narrow">
+  <div class="result-shell">
+    <div class="result-card">
+      <span class="r-emoji" id="r-emoji"></span>
+      <div class="r-title">Concept Complete!</div>
+      <div class="r-unit" id="r-unit"></div>
+      <div class="score-ring" id="r-ring">
+        <div class="s-pct" id="r-pct"></div>
+        <div class="s-frac" id="r-frac"></div>
+      </div>
+      <div class="r-msg" id="r-msg"></div>
+      <div class="r-btns">
+        <button class="btn-outline" id="r-review" style="display:none" onclick="startReview()"></button>
+        <button class="btn-next" id="r-retry" onclick="retryQuiz()">Retry — Fresh Questions</button>
+        <button class="btn-ghost" onclick="goToConcepts()">← All Concepts</button>
+        <button class="btn-ghost" onclick="goHome()">All Subjects</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- REVIEW -->
+<div id="pg-review" class="page">
+<div class="narrow">
+  <div class="review-shell">
+    <div class="back-row" style="justify-content:space-between">
+      <button class="btn-back" onclick="showPage('result')">← Results</button>
+      <div style="font-size:13px;color:var(--mt)" id="rv-cnt"></div>
+    </div>
+    <div id="rv-area"></div>
+    <div class="rv-nav">
+      <button class="btn-ghost" id="rv-prev" onclick="rvNav(-1)">← Prev</button>
+      <button class="btn-next" id="rv-next" onclick="rvNav(1)"></button>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<script>
+// ═══════════════════════════════════════════════════════════
+//  FULL NEET 2026 SYLLABUS — ALL MICRO-CONCEPTS
+//  Physics: 20 units / ~108 concepts
+//  Chemistry: 20 units / ~90 concepts
+//  Biology: 10 units / ~72 concepts
+// ═══════════════════════════════════════════════════════════
+const SYL={
+ Physics:{
+  color:'#5b9bf8',glow:'rgba(91,155,248,.12)',cls:'ph',icon:'⚛️',
+  units:{
+   "U1: Physics & Measurement":[
+    "Units of measurement — SI system, fundamental vs derived units",
+    "Least count of measuring instruments — vernier caliper and screw gauge",
+    "Significant figures — rules, counting and rounding",
+    "Types of errors in measurement — systematic, random, gross",
+    "Error propagation — addition, subtraction, product, quotient, power",
+    "Dimensions of physical quantities — writing dimensional formulae",
+    "Dimensional analysis — checking equations and deriving relations"
+   ],
+   "U2: Kinematics":[
+    "Frame of reference — inertial and non-inertial",
+    "Position-time graph — slope gives velocity, area under graph",
+    "Speed vs velocity — uniform and non-uniform motion",
+    "Instantaneous velocity and average velocity",
+    "Uniformly accelerated motion — three kinematic equations",
+    "Velocity-time graph — slope gives acceleration, area gives displacement",
+    "Distance covered in nth second — formula and applications",
+    "Scalars and vectors — definition and examples",
+    "Vector addition and subtraction — triangle and parallelogram law",
+    "Scalar product (dot product) — definition and properties",
+    "Vector product (cross product) — definition and right-hand rule",
+    "Unit vector and resolution of a vector into components",
+    "Relative velocity — same and opposite directions",
+    "Projectile motion — horizontal range, maximum height, time of flight",
+    "Uniform circular motion — centripetal acceleration and period"
+   ],
+   "U3: Laws of Motion":[
+    "Newton's First Law — inertia, mass as measure of inertia",
+    "Newton's Second Law — F=ma, impulse-momentum theorem",
+    "Newton's Third Law — action and reaction pairs",
+    "Conservation of linear momentum — isolated systems",
+    "Equilibrium of concurrent forces — Lami's theorem",
+    "Static friction — self-adjusting nature, limiting friction",
+    "Kinetic friction, rolling friction, and lubrication — laws and comparison",
+    "Circular motion on level road — friction as centripetal force",
+    "Banking of roads — optimal angle, banking formula"
+   ],
+   "U4: Work, Energy & Power":[
+    "Work done by constant and variable forces — W=Fd cosθ",
+    "Work-energy theorem — net work equals change in KE",
+    "Gravitational potential energy — mgh and reference level",
+    "Elastic potential energy — spring PE = ½kx²",
+    "Conservation of mechanical energy — conservative systems",
+    "Conservative vs non-conservative forces",
+    "Power — P=W/t and P=Fv, units and calculations",
+    "Motion in a vertical circle — minimum speed at top and bottom",
+    "Elastic collision in 1D and 2D — coefficients, velocities after collision",
+    "Inelastic and perfectly inelastic collision — energy loss"
+   ],
+   "U5: Rotational Motion":[
+    "Centre of mass — two-particle system and rigid body",
+    "Torque — definition, τ=r×F, units, zero torque conditions",
+    "Angular momentum — L=Iω, conservation and applications",
+    "Moment of inertia — definition, radius of gyration",
+    "MI of ring, disc, solid/hollow sphere, rod — standard results",
+    "Parallel axis theorem — I = Icm + Md²",
+    "Perpendicular axis theorem — Iz = Ix + Iy (lamina only)",
+    "Equilibrium of rigid bodies — translational and rotational",
+    "Equations of rotational motion — analogies with linear motion"
+   ],
+   "U6: Gravitation":[
+    "Newton's universal law of gravitation — F=Gm₁m₂/r²",
+    "Variation of g with altitude — g decreases above surface",
+    "Variation of g with depth — g decreases linearly to zero at center",
+    "Kepler's laws — elliptical orbit, equal areas, T²∝r³",
+    "Gravitational potential energy and gravitational potential",
+    "Escape velocity — derivation and value (11.2 km/s for Earth)",
+    "Orbital velocity and time period of satellite",
+    "Energy of a satellite — KE, PE and total energy",
+    "Geostationary satellites — orbit, time period and applications"
+   ],
+   "U7: Properties of Solids & Liquids":[
+    "Stress-strain relationship — elastic limit, Hooke's law",
+    "Young's modulus, bulk modulus, modulus of rigidity and Poisson's ratio",
+    "Fluid pressure — pressure = ρgh, Pascal's law and hydraulic lift",
+    "Viscosity — Newton's law of viscosity, η units and temperature dependence",
+    "Stokes' law and terminal velocity — v_t = 2r²(ρ-σ)g/9η",
+    "Streamline vs turbulent flow — Reynolds number and critical velocity",
+    "Bernoulli's principle — derivation and applications",
+    "Surface tension — definition, surface energy, angle of contact",
+    "Excess pressure in drops and bubbles — drops 2T/R, soap bubbles 4T/R",
+    "Capillary rise — h = 2Tcosθ/ρgr",
+    "Thermal expansion — linear, superficial, volume coefficients",
+    "Specific heat capacity and calorimetry — method of mixtures",
+    "Change of state — latent heat of fusion and vaporization",
+    "Heat conduction — Fourier's law, convection, radiation — Stefan's law",
+    "Newton's law of cooling — cooling curve and relationship with time"
+   ],
+   "U8: Thermodynamics":[
+    "Zeroth law of thermodynamics — thermal equilibrium and temperature",
+    "First law of thermodynamics — ΔU=Q-W, internal energy",
+    "Isothermal process — PV=const, work done = nRT ln(V₂/V₁)",
+    "Adiabatic process — PVᵞ=const, no heat exchange",
+    "Second law — Clausius and Kelvin-Planck statements, entropy",
+    "Reversible and irreversible processes"
+   ],
+   "U9: Kinetic Theory of Gases":[
+    "Ideal gas equation — PV=nRT and PV=NkT",
+    "Kinetic theory assumptions and derivation of pressure P=⅓ρv²_rms",
+    "Kinetic interpretation of temperature — KE = 3kT/2 per molecule",
+    "RMS, average and most probable speeds — formulas and ratios",
+    "Degrees of freedom — monatomic, diatomic, triatomic",
+    "Law of equipartition of energy — ½kT per degree of freedom",
+    "Mean free path — λ=1/(√2 πnd²), Avogadro's number"
+   ],
+   "U10: Oscillations & Waves":[
+    "Simple harmonic motion — equation x=A sin(ωt+φ), phase",
+    "SHM of spring-mass system — ω=√(k/m), time period",
+    "Energy in SHM — KE, PE and total energy vs displacement",
+    "Simple pendulum — T=2π√(L/g), conditions and applications",
+    "Free, forced and damped oscillations (qualitative ideas) and resonance",
+    "Longitudinal vs transverse waves — examples and differences",
+    "Progressive wave equation — y=A sin(kx-ωt), wave speed",
+    "Principle of superposition and standing waves",
+    "Standing waves in strings — harmonics and overtones",
+    "Standing waves in organ pipes — open and closed pipes",
+    "Beats — beat frequency = |f₁-f₂|, applications"
+   ],
+   "U11: Electrostatics":[
+    "Electric charge — conservation, quantization, Coulomb's law",
+    "Superposition principle for multiple charges",
+    "Electric field lines — properties and drawing rules",
+    "Electric dipole — dipole moment, field on axial and equatorial positions",
+    "Torque on a dipole in uniform electric field — τ=pE sinθ",
+    "Gauss's law — flux = q_enc/ε₀, applications to symmetric distributions",
+    "E due to infinite line charge, infinite plane sheet, spherical shell",
+    "Electric potential — V=kq/r, relation E=-dV/dr",
+    "Potential difference, equipotential surfaces — properties",
+    "Electric potential energy of two charges and dipole in field",
+    "Conductors in electrostatics — E=0 inside, charge on surface",
+    "Dielectrics — polarization, dielectric constant K",
+    "Parallel plate capacitor — C=ε₀A/d and with dielectric C=Kε₀A/d",
+    "Capacitors in series and parallel — equivalent capacitance",
+    "Energy stored in capacitor — U=½CV²=Q²/2C"
+   ],
+   "U12: Current Electricity":[
+    "Electric current, drift velocity and mobility — I=neAv_d",
+    "Ohm's law — V=IR, V-I characteristics (ohmic vs non-ohmic)",
+    "Resistivity and conductivity — R=ρL/A, temperature dependence",
+    "Series and parallel combinations of resistors",
+    "Internal resistance — EMF, terminal voltage, cells in series/parallel",
+    "Kirchhoff's current law (KCL) — junction rule",
+    "Kirchhoff's voltage law (KVL) — loop rule",
+    "Wheatstone bridge — balanced condition P/Q=R/S",
+    "Metre bridge — finding unknown resistance, end corrections"
+   ],
+   "U13: Magnetic Effects & Magnetism":[
+    "Biot-Savart law — dB=μ₀Idl×r̂/4πr², field at center of circular loop",
+    "Ampere's law — ∮B·dl=μ₀I_enc, field of straight wire and solenoid",
+    "Force on moving charge — F=q(v×B), circular and helical motion",
+    "Force on current-carrying conductor — F=BILsinθ",
+    "Force between parallel conductors — defines the ampere",
+    "Torque on current loop — τ=NIAB sinθ, moving coil galvanometer",
+    "Galvanometer conversion — to ammeter (shunt) and voltmeter (series R)",
+    "Magnetic dipole moment of current loop and bar magnet",
+    "Axial and equatorial fields of magnetic dipole (bar magnet)",
+    "Torque on magnetic dipole — τ=MBsinθ",
+    "Para-, dia- and ferromagnetic substances — χ values, Curie temperature"
+   ],
+   "U14: EM Induction & AC":[
+    "Faraday's law — ε=-N dΦ/dt, factors affecting induced EMF",
+    "Lenz's law — direction of induced current, energy conservation",
+    "Eddy currents — causes, effects and applications",
+    "Self-inductance — ε=-L dI/dt, L of solenoid",
+    "Mutual inductance — ε=-M dI/dt, M of coaxial coils",
+    "AC generator — working and sinusoidal EMF ε=ε₀sinωt",
+    "Peak vs RMS values — I_rms=I₀/√2, V_rms=V₀/√2",
+    "Inductive reactance XL=ωL and capacitive reactance XC=1/ωC",
+    "LCR series circuit — impedance Z=√(R²+(XL-XC)²), phase angle",
+    "Resonance in LCR — resonant frequency, Q factor",
+    "Power in AC — P=V_rms I_rms cosφ, power factor, wattless current",
+    "Transformer — turns ratio, step-up/step-down, energy losses"
+   ],
+   "U15: Electromagnetic Waves":[
+    "Displacement current — Maxwell's addition to Ampere's law",
+    "EM wave properties — speed c=1/√(μ₀ε₀), transverse nature",
+    "EM spectrum — radio, microwave, infrared, visible, UV, X-rays, gamma — wavelengths and uses"
+   ],
+   "U16: Optics":[
+    "Reflection — laws, mirror formula 1/v+1/u=1/f, sign convention",
+    "Refraction — Snell's law, lateral shift, normal shift",
+    "Refraction at spherical surfaces — lens maker's formula",
+    "Thin lens formula — 1/f=1/v-1/u, magnification",
+    "Power of lens — P=1/f, lens combinations in contact",
+    "Total internal reflection — critical angle, optical fibre",
+    "Refraction through a prism — angle of deviation, minimum deviation",
+    "Compound microscope — magnifying power formula",
+    "Astronomical telescope — magnifying power",
+    "Huygens' principle — secondary wavelets, wavefront propagation",
+    "Young's double slit experiment — fringe width β=λD/d",
+    "Coherent sources, conditions for constructive and destructive interference",
+    "Diffraction at single slit — central maximum width=2λ/a",
+    "Polarization — methods, Brewster's law, Malus's law, uses of Polaroids"
+   ],
+   "U17: Dual Nature":[
+    "Photoelectric effect — threshold frequency, work function, stopping potential",
+    "Einstein's photoelectric equation — KE_max=hν-φ",
+    "Hertz and Lenard's experimental observations",
+    "de Broglie hypothesis — λ=h/p, matter waves and verification"
+   ],
+   "U18: Atoms & Nuclei":[
+    "Rutherford's alpha scattering — nuclear model, impact parameter",
+    "Bohr model — postulates, quantization condition mvr=nh/2π",
+    "Bohr model — energy levels En=-13.6/n² eV, radii rn=0.529n² Å",
+    "Hydrogen spectrum — Lyman, Balmer, Paschen, Brackett, Pfund series",
+    "Atomic nucleus — composition, notation, isotopes, isobars, isotones",
+    "Mass defect and binding energy — BE=Δm·c², packing fraction",
+    "Binding energy per nucleon vs mass number — stability curve",
+    "Nuclear fission — chain reaction, critical mass, energy released",
+    "Nuclear fusion — conditions, energy released, stellar energy"
+   ],
+   "U19: Electronic Devices":[
+    "Semiconductors — energy bands, intrinsic, n-type and p-type",
+    "p-n junction — depletion layer, barrier potential, biasing",
+    "Diode I-V characteristics — forward and reverse bias",
+    "Rectifier — half-wave and full-wave, ripple frequency",
+    "Zener diode — breakdown mechanism, use as voltage regulator",
+    "LED, photodiode and solar cell — working principles",
+    "Logic gates — OR, AND, NOT truth tables; NAND and NOR as universal gates"
+   ],
+   "U20: Experimental Skills":[
+    "Vernier caliper — reading, LC=1 MSD-1 VSD, zero error correction",
+    "Screw gauge — reading, LC=pitch/n, zero error correction",
+    "Simple pendulum experiment — T² vs L graph, finding g",
+    "Metre scale — principle of moments to find unknown mass",
+    "Young's modulus experiment — wire extension under load",
+    "Surface tension by capillary rise and effect of detergents",
+    "Coefficient of viscosity — terminal velocity method",
+    "Speed of sound — resonance tube, two-resonance method",
+    "Specific heat — method of mixtures, calorimeter corrections",
+    "Metre bridge — measuring unknown resistance, Wheatstone principle",
+    "Ohm's law experiment — plotting V-I graph, finding R",
+    "Galvanometer — half-deflection method, figure of merit",
+    "Focal length — parallax method for mirrors and lens",
+    "Minimum deviation — prism experiment, finding refractive index",
+    "Refractive index of a glass slab using a travelling microscope",
+    "p-n junction and Zener diode — plotting I-V characteristics",
+    "Identification of Diode, LED, Resistor, Capacitor from a mixed collection"
+   ]
+  }
+ },
+ Chemistry:{
+  color:'#26d9a5',glow:'rgba(38,217,165,.12)',cls:'ch',icon:'🧪',
+  units:{
+   "U1: Basic Concepts in Chemistry":[
+    "Dalton's atomic theory — postulates and limitations",
+    "Laws of chemical combination — conservation of mass, definite proportions, multiple proportions, Gay-Lussac's law",
+    "Atomic and molecular masses — amu, molar mass",
+    "Mole concept — Avogadro's number, moles from mass and molecules",
+    "Percentage composition — mass percent of each element",
+    "Empirical and molecular formula — calculation from % composition",
+    "Stoichiometry — mole-to-mole ratios, limiting reagent, % yield"
+   ],
+   "U2: Atomic Structure":[
+    "Electromagnetic radiation — wave nature, wavelength, frequency, speed",
+    "Photoelectric effect — photons, threshold frequency, work function",
+    "Hydrogen atom spectrum — emission lines, Rydberg formula",
+    "Bohr model — postulates, energy formula En=-13.6/n² eV, rn=0.529n² Å",
+    "Limitations of Bohr model — fails for multi-electron, fine structure",
+    "de Broglie relation — λ=h/mv, dual nature of electrons",
+    "Heisenberg uncertainty principle — Δx·Δp ≥ h/4π",
+    "Quantum mechanical model — orbital as probability cloud, ψ and ψ²",
+    "Quantum numbers — n, l, m_l, m_s and their allowed values",
+    "Shapes of s, p, d orbitals — nodal planes and radial nodes",
+    "Aufbau principle — filling order of orbitals",
+    "Pauli exclusion principle — no two electrons same four quantum numbers",
+    "Hund's rule — maximum multiplicity in degenerate orbitals",
+    "Extra stability of half-filled and completely filled subshells"
+   ],
+   "U3: Chemical Bonding":[
+    "Ionic bonding — formation, lattice enthalpy, Born-Haber cycle",
+    "Fajan's rules — covalent character in ionic bonds",
+    "VSEPR theory — predicting shapes: linear, trigonal, tetrahedral, etc.",
+    "Dipole moment — polar bonds, resultant dipole in molecules",
+    "Valence bond theory — orbital overlap, σ and π bonds",
+    "Hybridization — sp, sp², sp³, sp³d, sp³d² shapes and examples",
+    "Resonance — contributing structures, resonance hybrid, resonance energy",
+    "Molecular orbital theory — bonding/antibonding MOs, LCAO",
+    "Bond order from MO theory — for H₂, O₂, N₂, F₂, NO",
+    "Metallic bonding — electron sea model",
+    "Hydrogen bonding — inter and intramolecular, effects on bp, solubility"
+   ],
+   "U4: Chemical Thermodynamics":[
+    "System and surroundings — open, closed, isolated; state functions vs path functions",
+    "First law — ΔU=Q-W, enthalpy H=U+PV, ΔH=Qp",
+    "Heat capacity — Cp, Cv, Mayer's relation Cp-Cv=R",
+    "Hess's law — enthalpy is a state function, Born-Haber cycle",
+    "Standard enthalpies — formation, combustion, atomization, sublimation",
+    "Enthalpies of phase transition, hydration, ionization, solution",
+    "Second law — entropy, ΔS_universe≥0, spontaneity criteria",
+    "Gibbs free energy — ΔG=ΔH-TΔS, ΔG°=-RTlnK, spontaneity",
+    "Third law of thermodynamics — brief introduction"
+   ],
+   "U5: Solutions":[
+    "Concentration expressions — molarity, molality, mole fraction, mass percent",
+    "Vapour pressure — Raoult's law for ideal solutions",
+    "Ideal and non-ideal solutions — positive and negative deviations, azeotropes",
+    "Relative lowering of vapour pressure — (p°-p)/p°=x₂",
+    "Depression of freezing point — ΔTf=Kf·m",
+    "Elevation of boiling point — ΔTb=Kb·m",
+    "Osmotic pressure — π=CRT, reverse osmosis",
+    "Molar mass from colligative properties — calculation method",
+    "Van't Hoff factor — i, effect on colligative properties, abnormal molar mass"
+   ],
+   "U6: Equilibrium":[
+    "Dynamic equilibrium — characteristics, equilibrium constants Kc and Kp",
+    "Kp vs Kc relationship — Kp=Kc(RT)^Δn",
+    "ΔG° and equilibrium — ΔG°=-RTlnK",
+    "Le Chatelier's principle — effect of concentration, pressure, temperature",
+    "Henry's law — solubility of gases, applications",
+    "Arrhenius, Brønsted-Lowry and Lewis acid-base theories",
+    "Ionization of weak acids and bases — Ka, Kb, degree of ionization",
+    "pH scale — calculation for strong acids, strong bases, weak acids",
+    "Common ion effect — suppression of ionization",
+    "Buffer solutions — Henderson-Hasselbalch equation, buffer capacity",
+    "Hydrolysis of salts — acidic, basic, neutral salt solutions",
+    "Solubility product Ksp — molar solubility, precipitation conditions"
+   ],
+   "U7: Redox & Electrochemistry":[
+    "Oxidation number — rules for assigning, calculating for complex species",
+    "Balancing redox reactions — half-reaction method in acidic/alkaline medium",
+    "Electrolytic conduction — conductance, molar conductivity",
+    "Variation of molar conductivity with concentration — Kohlrausch's law",
+    "Galvanic cell — cell notation, EMF calculation, standard cell potential",
+    "Standard electrode potential — SHE reference, electrochemical series",
+    "Nernst equation — E=E°-(RT/nF)lnQ, effect of concentration on EMF",
+    "Relationship between EMF, Gibbs energy and equilibrium — ΔG=-nFE",
+    "Dry cell, lead accumulator — electrode reactions and EMF",
+    "Fuel cells and Corrosion — mechanism and prevention",
+    "Faraday's laws of electrolysis — mass deposited m=ZIt=(M/nF)It"
+   ],
+   "U8: Chemical Kinetics":[
+    "Rate of reaction — expression, instantaneous and average rate",
+    "Rate law and rate constant — units for zero, first, second order",
+    "Zero order reaction — integrated law, half-life, graph",
+    "First order reaction — integrated law, half-life=0.693/k, graph",
+    "Molecularity vs order — elementary and complex reactions",
+    "Activation energy — Arrhenius equation k=Ae^(-Ea/RT), Arrhenius plot",
+    "Effect of temperature — temperature coefficient, rule of thumb doubling",
+    "Collision theory of chemical reaction rates — elementary idea"
+   ],
+   "U9: Periodic Classification":[
+    "Modern periodic law — periodicity based on atomic number",
+    "Periodic table blocks — s, p, d, f block elements and their characters",
+    "Atomic and ionic radii — periodic trends across periods and down groups",
+    "Ionization enthalpy — trend, anomalies (B vs Be, O vs N)",
+    "Electron gain enthalpy — trend, anomalies (noble gases, nitrogen)",
+    "Electronegativity — Pauling scale, trend across period and down group"
+   ],
+   "U10: p-Block Elements":[
+    "Group 13 — boron (Lewis acid), aluminum, anomalous behavior of B",
+    "Group 14 — carbon allotropes, silicon, lead (inert pair), trends",
+    "Group 15 — nitrogen (no d-orbitals, no NCl₅), phosphorus allotropes, compounds",
+    "Group 16 — oxygen, sulphur allotropes, H₂SO₄ and SO₂ chemistry",
+    "Group 17 (Halogens) — trends, interhalogen compounds, bleaching powder, HF anomaly",
+    "Group 18 (Noble gases) — discovery, uses, xenon fluorides XeF₂, XeF₄, XeF₆"
+   ],
+   "U11: d- and f-Block":[
+    "Transition elements — electronic configuration, variable oxidation states, colour",
+    "Catalytic behaviour, magnetic properties, complex formation of transition metals",
+    "Interstitial compounds and alloy formation",
+    "K₂Cr₂O₇ — preparation, structure, oxidizing properties, uses",
+    "KMnO₄ — preparation, colour, reactions in acidic, neutral, alkaline medium",
+    "Lanthanoids — electronic configuration, oxidation states, lanthanoid contraction",
+    "Actinoids — electronic configuration, oxidation states, comparison with lanthanoids"
+   ],
+   "U12: Co-ordination Compounds":[
+    "Werner's theory — primary and secondary valency, coordination sphere",
+    "Ligands — types by denticity (mono, bi, polydentate), chelation and chelate effect",
+    "Coordination number and geometry — 2, 4, 6 coordinate complexes",
+    "IUPAC nomenclature — naming cationic, anionic, neutral complexes",
+    "Isomerism — structural (ionization, linkage, hydrate) and stereoisomerism (geometric, optical)",
+    "VBT of coordination compounds — dsp², sp³, sp³d²",
+    "Crystal field theory — Δo splitting, high spin and low spin, colour",
+    "Importance of coordination compounds in biology, qualitative analysis, extraction"
+   ],
+   "U13: Purification & Characterisation":[
+    "Crystallization — principle, procedure, choice of solvent",
+    "Distillation — simple, fractional, steam distillation, vacuum distillation",
+    "Differential extraction — partition coefficient, multiple extractions",
+    "Chromatography — TLC, paper, column — Rf value, applications",
+    "Lassaigne test — detection of N, S, halogens and phosphorus",
+    "Quantitative analysis — Liebig's method (C,H), Dumas method (N), Carius tube (S, halogens)"
+   ],
+   "U14: Basic Organic Chemistry":[
+    "Hybridization of carbon — sp³, sp², sp and bond angles, bond lengths",
+    "Classification of organic compounds by functional groups",
+    "Homologous series — definition, characteristics, examples",
+    "IUPAC nomenclature — systematic naming of chains, branches, functional groups",
+    "Structural isomerism — chain, position, functional group, metamerism",
+    "Stereoisomerism — geometrical (cis-trans) and optical (chirality, enantiomers)",
+    "Homolytic and heterolytic fission — free radicals, carbocations, carbanions",
+    "Stability of carbocations — 3°>2°>1°>methyl, resonance stabilization",
+    "Stability of free radicals — analogous to carbocations, hyperconjugation",
+    "Electrophiles and nucleophiles — examples and reactions",
+    "Inductive effect — +I and -I groups, effect on acidity/basicity",
+    "Resonance (mesomeric) effect — +M and -M, delocalization in conjugated systems",
+    "Hyperconjugation — σ-bond delocalization, effect on stability",
+    "Types of reactions — substitution (SN1, SN2), addition, elimination (E1, E2), rearrangement"
+   ],
+   "U15: Hydrocarbons":[
+    "Alkane nomenclature and conformations — Newman projections, sawhorse, staggered vs eclipsed",
+    "Halogenation of alkanes — free radical mechanism, selectivity 3°>2°>1°",
+    "Alkene geometrical isomerism — cis/trans, E/Z nomenclature",
+    "Electrophilic addition to alkenes — mechanism, Markovnikov's rule",
+    "Anti-Markovnikov addition — peroxide effect with HBr only",
+    "Ozonolysis of alkenes — reductive (aldehyde) and oxidative (acid) workup",
+    "Alkynes — acidic character, sodium acetylide, addition reactions",
+    "Benzene structure and aromaticity — Hückel's rule 4n+2 π electrons",
+    "Electrophilic aromatic substitution — nitration and halogenation mechanisms",
+    "Friedel-Crafts reactions — alkylation and acylation, AlCl₃ catalyst",
+    "Directive influence — ortho/para directors vs meta directors in EAS"
+   ],
+   "U16: Halogen Organic Compounds":[
+    "Preparation of alkyl halides — methods from alkanes, alkenes, alcohols",
+    "Nature of C-X bond — polarity, strength order C-F>C-Cl>C-Br>C-I",
+    "SN2 mechanism — bimolecular, Walden inversion, favoring conditions",
+    "SN1 mechanism — unimolecular, carbocation, racemization, favoring conditions",
+    "Environmental effects — DDT (biomagnification), freons/CFCs (ozone depletion), chloroform"
+   ],
+   "U17: Oxygen Organic Compounds":[
+    "Alcohols — identification 1°/2°/3° (Lucas test), dehydration mechanism",
+    "Phenols — acidic nature (resonance), electrophilic substitution, Reimer-Tiemann reaction",
+    "Ethers — preparation (Williamson), structure, ether cleavage with HI",
+    "Carbonyl group — nature, nucleophilic addition, relative reactivity aldehyde>ketone",
+    "Addition of HCN to carbonyls — cyanohydrin formation",
+    "Grignard reagent — preparation, reactions with carbonyls (1°, 2°, 3° alcohols)",
+    "Reduction of carbonyls — Wolf-Kishner (alkaline, N₂H₄) vs Clemmensen (acidic, Zn-Hg/HCl)",
+    "Aldol condensation — conditions, product, mechanism",
+    "Cannizzaro reaction — conditions (no α-H), disproportionation",
+    "Haloform reaction — iodoform test for CH₃COR and CH₃CHOHR",
+    "Chemical tests to distinguish aldehydes from ketones — Tollen's, Fehling's",
+    "Carboxylic acids — acidic strength, factors affecting, reactions"
+   ],
+   "U18: Nitrogen Organic Compounds":[
+    "Amines — classification, nomenclature, basicity order",
+    "Identification of 1°, 2°, 3° amines — Hinsberg test, carbylamine reaction",
+    "Diazonium salts — preparation, Sandmeyer reaction, coupling reaction, uses"
+   ],
+   "U19: Biomolecules":[
+    "Carbohydrates classification — aldoses/ketoses, mono/di/polysaccharides",
+    "Glucose and fructose — open chain and ring (cyclic) structures",
+    "Disaccharides — sucrose (non-reducing), maltose, lactose (reducing)",
+    "Polysaccharides — starch (amylose+amylopectin), cellulose, glycogen",
+    "Amino acids — α-amino acids, zwitterion, essential amino acids",
+    "Peptide bond — formation, nature (partial double bond character)",
+    "Protein structure — primary (sequence), secondary (α-helix, β-sheet), tertiary, quaternary",
+    "Denaturation of proteins — causes and consequences",
+    "Enzymes — types, properties, lock-and-key and induced-fit models",
+    "Vitamins — fat-soluble (A,D,E,K) vs water-soluble (B,C), deficiency diseases",
+    "Nucleic acids — DNA (double helix, deoxyribose) vs RNA (single strand, ribose)",
+    "DNA base pairing — A-T (2 H-bonds), G-C (3 H-bonds), biological significance",
+    "Hormones — peptide, steroid and amino acid hormones, examples"
+   ],
+   "U20: Practical Chemistry":[
+    "Lassaigne test — sodium fusion, detection of N (Prussian blue), S (nitroprusside), halogens",
+    "Detection of functional groups — Lucas test, Fehling's, Tollen's, iodoform, sodium bicarbonate test",
+    "Preparation of Mohr's salt and potash alum — procedure and observations",
+    "Preparation of acetanilide, p-nitroacetanilide, aniline yellow and iodoform",
+    "Acid-base titrations — indicators, end point, equivalence point",
+    "Permanganate titrations — KMnO₄ vs oxalic acid and Mohr's salt in acidic medium",
+    "Qualitative salt analysis — systematic group analysis, cation and anion tests",
+    "Enthalpy of solution and neutralization — calorimetry experiments",
+    "Sols — lyophilic and lyophobic, preparation of Fe(OH)₃ and As₂S₃ sols",
+    "Kinetic study of reaction of iodide ion with hydrogen peroxide at room temp"
+   ]
+  }
+ },
+ Biology:{
+  color:'#f06aad',glow:'rgba(240,106,173,.12)',cls:'bi',icon:'🧬',
+  units:{
+   "U1: Diversity in Living World":[
+    "What is living — characteristics; need for classification and taxonomy",
+    "Three domains of life — classification system",
+    "Taxonomic hierarchy — species, genus, family, order, class, phylum, kingdom",
+    "Binomial nomenclature — rules, examples, significance",
+    "Five kingdom classification — Monera, Protista, Fungi, Plantae, Animalia",
+    "Kingdom Monera — bacteria, cyanobacteria, mycoplasma, archaebacteria",
+    "Kingdom Protista — Euglena, Amoeba, Paramecium, diatoms",
+    "Kingdom Fungi — division, reproduction, significance; lichens",
+    "Viruses, viroids and prions — structure, replication, diseases",
+    "Algae — Chlorophyta, Phaeophyta, Rhodophyta — features and examples",
+    "Bryophytes — liverworts, mosses, hornworts — features and alternation of generations",
+    "Pteridophytes — ferns, horsetails — vascular tissue, life cycle",
+    "Gymnosperms — Cycas, Pinus — naked seeds, pollination",
+    "Non-chordate animal phyla — Porifera, Coelenterata, Platyhelminthes, Nematoda, Annelida, Arthropoda, Mollusca, Echinodermata",
+    "Chordate classes — Pisces, Amphibia, Reptilia, Aves, Mammalia — key features"
+   ],
+   "U2: Structural Organisation":[
+    "Plant morphology — root types, modifications (tap root, fibrous root)",
+    "Stem modifications — underground, aerial, subaerial stems",
+    "Leaf morphology — parts, venation, phyllotaxy, modifications",
+    "Inflorescence types — racemose and cymose",
+    "Flower structure — whorls, types; fruit and seed structure",
+    "Plant families — Solanaceae, Liliaceae, Malvaceae, Cruciferae, Leguminosae, Compositae, Graminae",
+    "Meristematic tissue — types (apical, lateral, intercalary), characteristics",
+    "Simple permanent tissues — parenchyma, collenchyma, sclerenchyma",
+    "Complex permanent tissues — xylem and phloem components and functions",
+    "Animal epithelial tissue — squamous, cuboidal, columnar, ciliated",
+    "Connective tissues — loose, dense, cartilage, bone, blood",
+    "Muscle and nervous tissues — structure and function",
+    "Morphology and anatomy of frog — digestive, circulatory, respiratory systems",
+    "Frog — nervous and reproductive systems; economic importance"
+   ],
+   "U3: Cell Structure & Function":[
+    "Cell theory — Schleiden, Schwann, Virchow; prokaryote vs eukaryote",
+    "Cell membrane — fluid mosaic model, selective permeability, transport",
+    "Cell wall — composition in plant cell, bacterial cell",
+    "Endoplasmic reticulum — rough ER (ribosomes, protein) vs smooth ER (lipids)",
+    "Golgi apparatus — structure, processing, packaging, secretion",
+    "Lysosomes and vacuoles — autolysis, food vacuole, central vacuole in plant",
+    "Mitochondria — structure (cristae, matrix), semi-autonomy, 70S ribosomes",
+    "Plastids — chloroplast structure (grana, stroma), chromoplast, leucoplast",
+    "Ribosomes — 70S vs 80S, polyribosomes, site of protein synthesis",
+    "Cytoskeleton — microfilaments, microtubules; cilia, flagella, centrioles",
+    "Nucleus — nuclear envelope, chromatin, nucleolus, nuclear pore complex",
+    "Biomolecules — proteins (structure, functions), carbohydrates, lipids",
+    "Nucleic acids — DNA and RNA structure and functions",
+    "Enzymes — classification, properties, mechanism, allosteric regulation",
+    "Cell cycle — G1, S (DNA replication), G2 phases; checkpoints",
+    "Mitosis — prophase, metaphase, anaphase, telophase, cytokinesis",
+    "Meiosis I — leptotene, zygotene, pachytene (crossing over), diplotene, diakinesis",
+    "Meiosis II and significance of meiosis — genetic variation, ploidy maintenance"
+   ],
+   "U4: Plant Physiology":[
+    "Photosynthesis — site (chloroplast), pigments, absorption spectrum",
+    "Light reactions — PS II, PS I, Z-scheme, photolysis of water",
+    "Non-cyclic photophosphorylation — ATP and NADPH production",
+    "Cyclic photophosphorylation — only PS I, only ATP",
+    "Chemiosmotic hypothesis — proton gradient drives ATP synthase",
+    "Calvin cycle — CO₂ fixation by RuBisCO, G3P formation, regeneration of RuBP",
+    "C4 pathway — Hatch-Slack, PEP carboxylase, bundle sheath cells",
+    "Photorespiration — RuBisCO oxygenase activity, wasteful in C3 plants",
+    "Factors affecting photosynthesis — light, CO₂, temperature, water",
+    "Glycolysis — EMP pathway, substrate and products, ATP yield",
+    "Fermentation — alcoholic (yeast) and lactic acid (muscles) — anaerobic",
+    "Krebs cycle (TCA) — acetyl CoA entry, products per turn, location",
+    "Electron transport chain and oxidative phosphorylation — chemiosmosis, ATP yield",
+    "Respiratory quotient — values for carbohydrates, fats, proteins",
+    "Amphibolic pathways — respiration as source and sink for biosynthesis",
+    "Seed germination — imbibition, role of gibberellins, epicotyl/hypocotyl",
+    "Plant growth — phases (lag, log, stationary), growth rate, grand period",
+    "Differentiation, dedifferentiation and redifferentiation",
+    "Auxin — discovery, synthesis, polar transport, role in tropisms, apical dominance",
+    "Gibberellin — discovery, effects on stem elongation, seed germination, bolting",
+    "Cytokinin — discovery, cell division, delay of senescence, apical dominance",
+    "Ethylene — gaseous hormone, fruit ripening, abscission, triple response",
+    "Abscisic acid (ABA) — stress hormone, stomatal closure, seed dormancy"
+   ],
+   "U5: Human Physiology":[
+    "Respiratory organs and mechanism of breathing — inspiration and expiration",
+    "Oxygen and CO₂ transport — oxyhaemoglobin, carbamino-Hb, bicarbonate",
+    "Regulation of respiration — medullary respiratory centre, chemoreceptors",
+    "Respiratory volumes — TV, IRV, ERV, RV, VC, TLC",
+    "Respiratory disorders — asthma, emphysema, occupational lung diseases",
+    "Blood composition — plasma, RBCs (Hb), WBCs (types), platelets",
+    "Blood groups — ABO (Landsteiner), Rh factor, universal donor/recipient",
+    "Blood coagulation — clotting factors, role of vitamin K, thrombin-fibrin",
+    "Lymph — composition, formation, lymphatic system functions",
+    "Heart structure — chambers, valves, coronary circulation, pericardium",
+    "Cardiac cycle — systole, diastole, stroke volume, cardiac output",
+    "ECG — P wave (atrial depolarization), QRS complex, T wave",
+    "Double circulation — pulmonary and systemic; portal circulation",
+    "Regulation of cardiac activity — SA node (pacemaker), AV node, His bundle, Purkinje",
+    "Disorders — hypertension, coronary artery disease, angina pectoris, heart failure",
+    "Modes of excretion — ammonotelism (aquatic), ureotelism (mammals), uricotelism (birds)",
+    "Nephron structure — Bowman's capsule, PCT, loop of Henle, DCT, collecting duct",
+    "Urine formation — ultrafiltration (GFR 180L/day), selective reabsorption, secretion",
+    "Osmoregulation — role of loop of Henle, ADH action on collecting duct",
+    "Regulation of kidney — RAAS (renin-angiotensin-aldosterone), ANF, ADH",
+    "Renal disorders — uraemia, renal failure, calculi, nephritis; dialysis",
+    "Types of movement — ameboid, ciliary, flagellar, muscular",
+    "Muscle contraction — sliding filament theory, role of Ca²⁺, troponin, tropomyosin",
+    "Skeletal system — axial and appendicular skeleton, types of joints",
+    "Disorders of muscular and skeletal system — myasthenia gravis, tetany, gout, osteoporosis",
+    "Neuron structure — soma, axon, dendrites, myelin sheath, nodes of Ranvier",
+    "Generation of nerve impulse — resting potential, action potential, Na⁺/K⁺ channels",
+    "Conduction — saltatory conduction, synaptic transmission, neurotransmitters",
+    "CNS — brain regions (cerebrum, cerebellum, medulla), spinal cord",
+    "PNS — somatic, autonomic (sympathetic, parasympathetic)",
+    "Endocrine glands — hypothalamus, anterior and posterior pituitary, hormones",
+    "Thyroid gland — T3, T4, calcitonin; disorders (goitre, cretinism, Graves' disease)",
+    "Parathyroid, adrenal (cortex and medulla), pancreas (insulin, glucagon)",
+    "Gonads, pineal, thymus — hormones and functions",
+    "Hormone action mechanism — steroid hormones vs peptide hormones"
+   ],
+   "U6: Reproduction":[
+    "Flower structure — parts, accessory and essential whorls",
+    "Microsporogenesis — development of male gametophyte, pollen grain structure",
+    "Megasporogenesis — development of female gametophyte (embryo sac — 7 cells, 8 nuclei)",
+    "Pollination types — autogamy, geitonogamy, xenogamy",
+    "Pollinating agents — wind, water, insects, birds, bats",
+    "Outbreeding devices — dioecy, dichogamy, self-incompatibility, heterostyly",
+    "Pollen-pistil interaction — recognition, germination, pollen tube growth",
+    "Double fertilization — syngamy (embryo 2n) + triple fusion (endosperm 3n)",
+    "Post-fertilization — endosperm development, embryo development",
+    "Seed and fruit formation — development and significance",
+    "Apomixis, parthenocarpy and polyembryony",
+    "Male reproductive system — testes, epididymis, vas deferens, accessory glands",
+    "Female reproductive system — ovaries, fallopian tubes, uterus, vagina",
+    "Spermatogenesis — meiosis in testes, 4 spermatids per primary spermatocyte",
+    "Oogenesis — unequal meiosis, 1 egg + 3 polar bodies per primary oocyte",
+    "Menstrual cycle — follicular, ovulation, luteal phases; hormonal control",
+    "Fertilization — capacitation, acrosome reaction, cortical reaction",
+    "Embryo development — cleavage, morula, blastocyst, implantation",
+    "Pregnancy — placenta, parturition, lactation",
+    "STDs — types, transmission, prevention",
+    "Contraception methods — barrier, hormonal, IUD, permanent",
+    "MTP, amniocentesis and ART — IVF, ZIFT, GIFT"
+   ],
+   "U7: Genetics & Evolution":[
+    "Mendel's laws — law of segregation, law of independent assortment",
+    "Monohybrid and dihybrid crosses — ratios, test cross",
+    "Incomplete dominance — intermediate phenotype, 1:2:1 ratio",
+    "Codominance — ABO blood groups, IA, IB, i alleles",
+    "Multiple alleles and pleiotropy — examples and significance",
+    "Polygenic inheritance — skin colour, height — quantitative traits",
+    "Chromosome theory — Sutton-Boveri, chromosomes carry genes",
+    "Sex determination — XX/XY (humans), ZW/ZZ (birds), XO (grasshopper)",
+    "Linkage and crossing over — Morgan's experiments on Drosophila",
+    "Sex-linked inheritance — haemophilia, colour blindness — X-linked recessive",
+    "Mendelian disorders — thalassemia (β-globin mutation), sickle-cell anaemia",
+    "Chromosomal disorders — Down's (trisomy 21), Turner's (45,X), Klinefelter's (47,XXY)",
+    "Search for genetic material — Griffith, Avery-MacLeod-McCarty, Hershey-Chase",
+    "DNA structure — Watson-Crick double helix, base pairing, antiparallel",
+    "RNA structure and types — mRNA, tRNA, rRNA — structure and function",
+    "DNA packaging — nucleosome, solenoid model, 30nm fibre",
+    "DNA replication — semi-conservative (Meselson-Stahl), enzymes involved",
+    "Transcription — template strand, RNA polymerase, promoter, mRNA processing",
+    "Genetic code — triplet, degenerate, non-overlapping, universal, start/stop codons",
+    "Translation — ribosome, tRNA (anticodon, amino acid attachment), elongation, termination",
+    "Lac operon — inducible operon, negative regulation, allolactose as inducer",
+    "Human genome project — goals, strategies, significance, ethical issues",
+    "DNA fingerprinting — VNTRs, STRs, VNTR analysis, applications",
+    "Origin of life — Oparin-Haldane, Miller-Urey experiment, protocells",
+    "Evidences of evolution — fossil record, comparative anatomy, embryology, molecular",
+    "Darwin's theory — natural selection, fitness, variations, survival of fittest",
+    "Modern synthetic theory — population genetics, role of mutation, recombination",
+    "Natural selection types — stabilizing, directional, disruptive; industrial melanism",
+    "Gene flow and genetic drift — founder effect, bottleneck effect",
+    "Hardy-Weinberg principle — conditions, equation p²+2pq+q²=1, deviations",
+    "Adaptive radiation — Darwin's finches, Australian marsupials",
+    "Human evolution — Australopithecus, Homo habilis, H. erectus, H. sapiens"
+   ],
+   "U8: Biology & Human Welfare":[
+    "Malaria — Plasmodium species, female Anopheles vector, life cycle, treatment",
+    "Filariasis, ascariasis — causative agents, vectors, pathology",
+    "Typhoid and pneumonia — Salmonella typhi, Streptococcus, Widal test",
+    "Common cold and amoebiasis — rhinovirus, Entamoeba histolytica",
+    "Ringworm, dengue and chikungunya — fungal, Aedes mosquito, viruses",
+    "Innate immunity — barriers (skin, mucus), phagocytes, NK cells, inflammation",
+    "Adaptive immunity — humoral (B cells, antibodies) vs cell-mediated (T cells)",
+    "Vaccines — types, active vs passive immunization, memory cells",
+    "Cancer — benign vs malignant, metastasis, oncogenes, tumor suppressor genes",
+    "HIV/AIDS — retrovirus, CD4+ T cells, transmission, diagnosis, treatment",
+    "Adolescence — drug abuse categories (opioids, cannabinoids, stimulants), effects",
+    "Tobacco abuse — nicotine, tar, CO effects; cancer, cardiovascular disease",
+    "Microbes in food processing — curd (Lactobacillus), bread (yeast), cheese, alcohol",
+    "Industrial microbes — antibiotics (Penicillium), vitamins, enzymes, organic acids",
+    "Sewage treatment — primary (physical), secondary (biological, BOD reduction), biogas",
+    "Biocontrol agents — Bacillus thuringiensis (Bt), baculoviruses, predatory insects",
+    "Biofertilizers — Rhizobium, Azotobacter, mycorrhizae, cyanobacteria (Anabaena)"
+   ],
+   "U9: Biotechnology":[
+    "Recombinant DNA technology — restriction enzymes, DNA ligase, vectors",
+    "Steps of gene cloning — isolation, cutting, ligation, transformation, selection",
+    "Cloning vectors — plasmids (pBR322), bacteriophage, cosmids, Ti plasmid",
+    "PCR — denaturation, annealing, extension; Taq polymerase; exponential amplification",
+    "Gel electrophoresis — DNA separation by size, Southern blotting",
+    "Expression of recombinant proteins — host organisms, human insulin (Humulin)",
+    "Vaccines by rDNA — Hepatitis B vaccine; gene therapy — ADA deficiency",
+    "Bt crops — Cry proteins, specificity, Bt cotton; Golden Rice",
+    "Transgenic animals — Rosie (hLactalbumin), knockout mice, disease models",
+    "Biosafety — risk assessment, GEAC; biopiracy — neem, turmeric patents"
+   ],
+   "U10: Ecology & Environment":[
+    "Population interactions — mutualism (+/+), commensalism (+/0), predation (+/-)",
+    "Competition (-/-) — interspecific, Gause's competitive exclusion principle",
+    "Parasitism (+/-) — ectoparasites and endoparasites, coevolution",
+    "Population attributes — birth rate, death rate, sex ratio, age structure",
+    "Population growth — exponential (J-curve, dN/dt=rN) and logistic (S-curve, K)",
+    "Ecosystem — abiotic and biotic components; food chains and food webs",
+    "Productivity — GPP, NPP (=GPP-R), secondary productivity",
+    "Decomposition — detritivores, fragmentation, leaching, humification, mineralization",
+    "Energy flow — unidirectional, 10% law (Lindeman), ecological efficiency",
+    "Ecological pyramids — numbers, biomass, energy; upright and inverted",
+    "Biodiversity — alpha, beta, gamma diversity; hotspots; IUCN categories",
+    "Loss of biodiversity — habitat destruction, overexploitation, invasive species, co-extinctions",
+    "In-situ conservation — national parks, wildlife sanctuaries, biosphere reserves, sacred groves",
+    "Ex-situ conservation — zoos, botanical gardens, seed banks, cryopreservation"
+   ]
+  }
+ }
+};
+
+// ═══════════════════════════════════
+//  STATE
+// ═══════════════════════════════════
+const ST={subj:null,unit:null,concept:null,conceptIdx:0,qs:[],cur:0,score:0,ans:[],prog:{},ri:0,wa:[]};
+
+function ac(s){return SYL[s]?.color||'#5b9bf8'}
+
+// ═══════════════════════════════════
+//  PAGE MANAGEMENT
+// ═══════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════════════════════════
+//  HOME
+// ═══════════════════════════════════
+function buildHome(){
+  const g=document.getElementById('subj-grid');
+  g.innerHTML='';
+  Object.entries(SYL).forEach(([subj,d])=>{
+    const allC=Object.values(d.units).flat();
+    const tot=allC.length;
+    const done=allC.filter((_c,i)=>{
+      const unit=Object.keys(d.units).find(u=>d.units[u].includes(_c));
+      return ST.prog[subj+'|'+unit+'|'+d.units[unit].indexOf(_c)]?.done;
+    }).length;
+    const pct=Math.round(done/tot*100);
+    const card=document.createElement('div');
+    card.className='subj-card';
+    card.style.background=`linear-gradient(160deg,${d.glow} 0%,transparent 55%)`;
+    card.style.borderColor=d.color+'22';
+    card.innerHTML=`
+      <div class="subj-head">
+        <div class="subj-icon">${d.icon}</div>
+        <div class="subj-name" style="color:${d.color}">${subj}</div>
+        <div class="subj-info">${Object.keys(d.units).length} units · ${tot} concepts · ~${tot*5} questions</div>
+      </div>
+      <div class="subj-prog">
+        <div class="prog-row"><span class="prog-lbl">Concepts done</span><span class="prog-val">${done}/${tot}</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${d.color}"></div></div>
+      </div>
+      <div class="unit-list">
+        ${Object.entries(d.units).map(([uname,concepts])=>{
+          const uDone=concepts.filter((_,i)=>ST.prog[subj+'|'+uname+'|'+i]?.done).length;
+          return `<div class="unit-row" onclick="openUnit('${subj.replace(/'/g,"\\'")}','${uname.replace(/'/g,"\\'")}')">
+            <span class="unit-name">${uname}</span>
+            <div class="unit-meta">
+              <span class="unit-count">${concepts.length} concepts</span>
+              ${uDone>0?`<span class="unit-score" style="border-color:${d.color}44;color:${d.color}">${uDone}/${concepts.length}</span>`:''}
+            </div>
+            <span class="unit-arr">→</span>
+          </div>`;
+        }).join('')}
+      </div>`;
+    g.appendChild(card);
+  });
+}
+function goHome(){buildHome();showPage('home');}
+
+// ═══════════════════════════════════
+//  CONCEPT PICKER
+// ═══════════════════════════════════
+function openUnit(subj,unit){
+  ST.subj=subj;ST.unit=unit;
+  const d=SYL[subj];const concepts=d.units[unit];const a=ac(subj);
+  document.getElementById('cp-title').textContent=unit;
+  document.getElementById('cp-title').style.color=a;
+  document.getElementById('cp-sub').textContent=`${subj} · ${concepts.length} concepts · ~${concepts.length*5} AI-generated questions`;
+  const grid=document.getElementById('concept-grid');
+  grid.innerHTML='';
+  concepts.forEach((c,i)=>{
+    const key=`${subj}|${unit}|${i}`;
+    const p=ST.prog[key];
+    const done=p?.done;
+    const card=document.createElement('div');
+    card.className=`cc ${d.cls}`;
+    card.innerHTML=`
+      <div class="cc-num">${String(i+1).padStart(2,'0')} / ${String(concepts.length).padStart(2,'0')}</div>
+      <div class="cc-name">${esc(c)}</div>
+      ${done?`<div class="cc-done" style="border-color:${a}55;color:${a};top:13px;right:13px;">✓</div>`:''}
+      ${done?`<div class="cc-score" style="color:${a}">${p.score}/5 correct</div>`:''}`;
+    card.onclick=()=>startQuiz(subj,unit,i,c);
+    grid.appendChild(card);
+  });
+  showPage('concepts');
+}
+function goToConcepts(){if(ST.unit)openUnit(ST.subj,ST.unit);else goHome();}
+
+// ═══════════════════════════════════
+//  QUIZ — AI QUESTION GENERATION
+// ═══════════════════════════════════
+async function startQuiz(subj,unit,idx,concept){
+  ST.subj=subj;ST.unit=unit;ST.conceptIdx=idx;ST.concept=concept;
+  ST.qs=[];ST.cur=0;ST.score=0;ST.ans=[];
+  const a=ac(subj);
+  document.getElementById('q-unit').textContent=`${subj} · ${unit}`;
+  document.getElementById('q-score').style.color=a;
+  document.getElementById('q-score').textContent='Score: 0';
+  document.getElementById('q-fill').style.background=a;
+  document.getElementById('q-fill').style.width='0%';
+  showPage('quiz');
+  showLoading(concept,a);
+  try{
+    const qs=await genQuestions(subj,unit,concept);
+    ST.qs=qs;
+    renderQ();
+  }catch(e){
+    showErr(e.message||'Unable to generate questions.',a);
+  }
+}
+
+async function genQuestions(subj,unit,concept){
+  const sys=`You are an expert NEET UG 2026 MCQ examiner for Indian medical entrance examinations.
+Generate exactly 5 MCQ questions on the given concept. 
+CRITICAL: Every single question MUST be strictly based on the NCERT textbooks (Class 11 & 12) and strictly aligned with the Official NEET 2026 NMC syllabus. Do not include out-of-syllabus or non-NCERT concepts.
+Vary difficulty: Q1 easy, Q2-3 medium, Q4-5 hard/numerical.
+Each question must test a DIFFERENT aspect of the concept.
+
+RESPOND WITH ONLY A VALID JSON ARRAY. No markdown. No explanation. No text outside the array.
+Format:
+[{"q":"Question text?","o":["Option A","Option B","Option C","Option D"],"a":0,"exp":"Explanation covering why correct answer is right AND why other options are wrong. Include the key formula/fact. Min 4 sentences."},...]
+
+Rules:
+- "a" is 0-indexed integer (0,1,2, or 3) — the index of the correct option
+- All 4 options must be plausible (no obviously silly options)
+- For numerical questions, include actual numbers and calculations
+- Explanations must be thorough and educational
+- Use NEET 2026 standard — Class 11-12 level India. Base all facts on NCERT.`;
+
+  const usr=`Subject: ${subj}
+Unit: ${unit}
+Concept: ${concept}
+
+Generate 5 NEET 2026 MCQ questions testing this concept from multiple angles. Ensure strict adherence to NCERT textbooks and the official NMC NEET 2026 syllabus.`;
+
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=AIzaSyBUEy6U5V5I0m_Wopfpms8vNNxR4YBOEQM',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+      system_instruction: { parts: [{ text: sys }] },
+      contents: [{ role: 'user', parts: [{ text: usr }] }],
+      generationConfig: {
+        response_mime_type: "application/json"
+      }
+    })
+  });
+
+  if(!res.ok){
+    let msg='API error '+res.status;
+    try{const j=await res.json();msg=j?.error?.message||msg;}catch(e){}
+    throw new Error(msg);
+  }
+  const data=await res.json();
+  const raw=data?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+  // Clean and parse
+  const clean=raw.replace(/^```(?:json)?\s*/,'').replace(/\s*```\s*$/,'').trim();
+  let qs;
+  try{qs=JSON.parse(clean);}catch(e){
+    // try to extract JSON array
+    const m=clean.match(/\[[\s\S]*\]/);
+    if(m)qs=JSON.parse(m[0]);
+    else throw new Error('Response was not valid JSON. Please retry.');
+  }
+  if(!Array.isArray(qs)||qs.length<1) throw new Error('No questions returned. Please retry.');
+  // validate
+  return qs.slice(0,5).filter(q=>q.q&&Array.isArray(q.o)&&q.o.length===4&&typeof q.a==='number');
+}
+
+function showLoading(concept,a){
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="load-card">
+      <div class="spinner" style="color:${a}"></div>
+      <div class="load-title">Generating 5 NEET questions<span class="load-dots"></span></div>
+      <div class="load-concept">${esc(concept)}</div>
+    </div>`;
+  document.getElementById('q-num').textContent='Loading…';
+}
+
+function showErr(msg,a){
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="err-card">
+      <div class="err-title">⚠ Could not generate questions</div>
+      <div class="err-msg">${esc(msg)}</div>
+      <div class="err-hint">This app uses the Gemini API. Make sure your API key is active. Try again — it usually works on retry.</div>
+    </div>
+    <button class="btn-next" style="background:${a}" onclick="retryQuiz()">↺ Try Again</button>`;
+}
+
+// ═══════════════════════════════════
+//  RENDER QUESTION
+// ═══════════════════════════════════
+function renderQ(){
+  const q=ST.qs[ST.cur];
+  const tot=ST.qs.length;
+  const a=ac(ST.subj);
+  const d=SYL[ST.subj];
+  document.getElementById('q-num').textContent=`Q ${ST.cur+1} of ${tot}`;
+  document.getElementById('q-score').textContent=`Score: ${ST.score}`;
+  document.getElementById('q-fill').style.width=(ST.cur/tot*100)+'%';
+  const area=document.getElementById('quiz-area');
+  area.innerHTML=`
+    <div class="qcard">
+      <span class="ctag" style="color:${a};border-color:${a}33;background:${d.glow}">${esc(ST.concept)}</span>
+      <p class="qtext">${esc(q.q)}</p>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div id="expbox"></div>
+    <button class="btn-next" id="nxt" style="display:none;background:${a}" onclick="nextQ()"></button>`;
+  const opts=document.getElementById('opts');
+  q.o.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className=`opt ${d.cls}`;
+    b.innerHTML=`<span class="ol">${String.fromCharCode(65+i)}</span><span class="opt-text">${esc(o)}</span><span class="opt-icon"></span>`;
+    b.onclick=()=>pick(i);
+    opts.appendChild(b);
+  });
+}
+
+function pick(idx){
+  const q=ST.qs[ST.cur];
+  const ok=idx===q.a;
+  if(ok)ST.score++;
+  ST.ans.push({qi:ST.cur,sel:idx,ok});
+  const a=ac(ST.subj);
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    b.classList.add('locked');b.onclick=null;
+    const ic=b.querySelector('.opt-icon');
+    if(i===q.a){b.classList.add('correct');ic.textContent='✓';}
+    else if(i===idx&&i!==q.a){b.classList.add('wrong');ic.textContent='✗';}
+    else b.classList.add('dimmed');
+  });
+  document.getElementById('expbox').innerHTML=`
+    <div class="expl" style="background:${ok?'rgba(34,197,94,.07)':'rgba(240,68,68,.07)'};border-color:${ok?'rgba(34,197,94,.3)':'rgba(240,68,68,.3)'}">
+      <div class="expl-head">
+        <span class="expl-icon">${ok?'✅':'❌'}</span>
+        <span class="expl-concept" style="color:${a}">Concept: ${esc(ST.concept)}</span>
+      </div>
+      <p class="expl-body">${esc(q.exp)}</p>
+    </div>`;
+  const nxt=document.getElementById('nxt');
+  nxt.style.display='block';
+  nxt.textContent=ST.cur+1<ST.qs.length?'Next Question →':'See Results';
+  document.getElementById('q-score').textContent=`Score: ${ST.score}`;
+  document.getElementById('q-fill').style.width=((ST.cur+1)/ST.qs.length*100)+'%';
+}
+
+function nextQ(){
+  if(ST.cur+1<ST.qs.length){ST.cur++;renderQ();}else showResult();
+}
+function retryQuiz(){startQuiz(ST.subj,ST.unit,ST.conceptIdx,ST.concept);}
+
+// ═══════════════════════════════════
+//  RESULT
+// ═══════════════════════════════════
+function showResult(){
+  const key=`${ST.subj}|${ST.unit}|${ST.conceptIdx}`;
+  ST.prog[key]={score:ST.score,total:ST.qs.length,done:true};
+  const a=ac(ST.subj);
+  const tot=ST.qs.length;
+  const pct=Math.round(ST.score/tot*100);
+  const wrong=ST.ans.filter(x=>!x.ok);
+  document.getElementById('r-emoji').textContent=pct>=80?'🎯':pct>=60?'📚':'💪';
+  document.getElementById('r-unit').textContent=`${ST.subj} · ${ST.unit}\n${ST.concept}`;
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-pct').style.color=a;
+  document.getElementById('r-frac').textContent=`${ST.score} / ${tot}`;
+  document.getElementById('r-ring').style.borderColor=a;
+  document.getElementById('r-msg').textContent=pct>=80?'Excellent! Concept mastered. Move to the next one!':pct>=60?'Good progress! Review incorrect answers, then retry.':'Keep going! Read each explanation carefully and retry.';
+  document.getElementById('r-retry').style.background=a;
+  const rv=document.getElementById('r-review');
+  if(wrong.length){rv.style.display='block';rv.style.borderColor=a;rv.style.color=a;rv.textContent=`📖 Review ${wrong.length} Incorrect`;}
+  else rv.style.display='none';
+  showPage('result');
+}
+
+// ═══════════════════════════════════
+//  REVIEW
+// ═══════════════════════════════════
+function startReview(){
+  ST.wa=ST.ans.filter(x=>!x.ok);ST.ri=0;renderRv();showPage('review');
+}
+function renderRv(){
+  const a=ac(ST.subj);const d=SYL[ST.subj];
+  const wa=ST.wa[ST.ri];const q=ST.qs[wa.qi];const tot=ST.wa.length;
+  document.getElementById('rv-cnt').textContent=`${ST.ri+1} of ${tot} wrong`;
+  document.getElementById('rv-area').innerHTML=`
+    <div class="qcard">
+      <span class="ctag" style="color:${a};border-color:${a}33;background:${d.glow}">${esc(ST.concept)}</span>
+      <p class="qtext">${esc(q.q)}</p>
+    </div>
+    <div class="opts">
+      ${q.o.map((o,i)=>{
+        let cls=`opt lk ${d.cls}`;
+        if(i===q.a)cls+=' correct';
+        else if(i===wa.sel)cls+=' wrong';
+        else cls+=' dimmed';
+        const ic=i===q.a?'✓':i===wa.sel?'✗':'';
+        const note=i===q.a?' <small style="opacity:.65">(correct)</small>':i===wa.sel?' <small style="opacity:.65">(your answer)</small>':'';
+        return `<div class="${cls}">
+          <span class="ol">${String.fromCharCode(65+i)}</span>
+          <span class="opt-text">${esc(o)}${note}</span>
+          <span class="opt-icon">${ic}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="expl" style="background:${a}0f;border-color:${a}33">
+      <div class="expl-head">
+        <span class="expl-icon">💡</span>
+        <span class="expl-concept" style="color:${a}">Concept: ${esc(ST.concept)}</span>
+      </div>
+      <p class="expl-body">${esc(q.exp)}</p>
+    </div>`;
+  document.getElementById('rv-prev').style.display=ST.ri>0?'block':'none';
+  const nv=document.getElementById('rv-next');
+  nv.style.background=a;
+  nv.textContent=ST.ri+1<tot?'Next →':'All Done ✓';
+}
+function rvNav(d){
+  if(d===-1&&ST.ri>0){ST.ri--;renderRv();}
+  else if(d===1){if(ST.ri+1<ST.wa.length){ST.ri++;renderRv();}else goToConcepts();}
+}
+
+// ═══════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════
+function esc(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');
+}
+
+buildHome();
+
+// Inject PWA manifest dynamically from the single file
+const manifestJSON = {
+  name: "NEET 2026 AI MCQ",
+  short_name: "NEET 2026",
+  display: "standalone",
+  start_url: ".",
+  background_color: "#050608",
+  theme_color: "#050608",
+  icons: [{
+    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23050608'/%3E%3Ccircle cx='256' cy='256' r='150' fill='none' stroke='%235b9bf8' stroke-width='30'/%3E%3Cpath d='M256 150 L256 362 M150 256 L362 256' stroke='%2326d9a5' stroke-width='30' stroke-linecap='round'/%3E%3C/svg%3E",
+    sizes: "192x192 512x512",
+    type: "image/svg+xml",
+    purpose: "any maskable"
+  }]
+};
+const manifestBlob = new Blob([JSON.stringify(manifestJSON)], { type: 'application/manifest+json' });
+const link = document.createElement('link');
+link.rel = 'manifest';
+link.href = URL.createObjectURL(manifestBlob);
+document.head.appendChild(link);
+</script>
+</body>
+</html>
